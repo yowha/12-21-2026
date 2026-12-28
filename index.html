@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Playwrite+AU+VIC+Guides&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <!--navigation-->
+        <nav class="sidebar">
+            <h2>Welcome</h2>
+            <ul class="home"><a href="#">Home</a></ul>
+            <ul class="project"><a href="#">Projects</a></ul>
+            <ul class="resume"><a href="#">Resume</a></ul>
+            <ul class="contacts"><a href="#">Contacts</a></ul>
+            <button>Contact Me</button>
+            <li onclick=hideSidebar()><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"/></svg></a></li>
+        </nav>
+
+        <nav class="navigation">
+            <h2>Welcome</h2>
+            <ul class="hideOnMobile"><a href="#">Home</a></ul>
+            <ul class="hideOnMobile"><a href="#">Projects</a></ul>
+            <ul class="hideOnMobile"><a href="#">Resume</a></ul>
+            <ul class="hideOnMobile"><a href="#">Contacts</a></ul>
+            <button class="hideOnMoblie">Contact Me</button>
+            <li onclick=showSidebar()><a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="26" viewBox="0 96 960 960" width="26"><path d="M120 816v-60h720v60H120Zm0-210v-60h720v60H120Zm0-210v-60h720v60H120Z"></path></svg></a></li>
+        </nav>
+        
+        <!--The Cube-->
+        <div class="container">
+            <div class="cube">
+                <!--Cyberpunk 2077-->
+                <div class="face front">
+                    <a href="https://www.cyberpunk.net/us/en/" target="_blank">
+                        <img src="images/cyber.jpg" alt="cyber">
+                    </a>
+                    <div class="info">
+                        <h1>CyberPunk 2077</h1>
+                        <p class="p1">CyberPunk 2077 is an open world action-adventure game set in the fictional Night City in the year 2077</p>
+                        <p class="p2">
+
+                            MetaCritic Metascore Generally Favorable - 86
+                            MetaCritic Userscore Mixed or Average - 7.4
+                        </p>
+                    </div>
+                </div>
+                <!--Elden Ring-->
+                <div class="face back">
+                    <a href="https://www.bandainamcoent.com/games/elden-ring" target="_blank">
+                        <img src="images/Elden.jpg" alt="elden">
+                    </a>
+                        <div class="info">
+                            <h1>CyberPunk 2077</h1>
+                                <p class="p1">CyberPunk 2077 is an open world action-adventure game set in the fictional Night City in the year 2077</p>
+                                    <p class="p2">
+
+                            MetaCritic Metascore Generally Favorable - 86
+                            MetaCritic Userscore Mixed or Average - 7.4
+                                    </p>
+                        </div>
+                </div>
+                <!--Phantom Blade Zero-->
+                <div class="face right">
+                    <a href="https://store.steampowered.com/app/4115450/Phantom_Blade_Zero/" target="_blank">
+                        <img src="images/phantom.png" alt="phantom">
+                    </a>
+                    <div class="info">
+                        <h1>CyberPunk 2077</h1>
+                        <p class="p1">CyberPunk 2077 is an open world action-adventure game set in the fictional Night City in the year 2077</p>
+                        <p class="p2">
+
+                            MetaCritic Metascore Generally Favorable - 86
+                            MetaCritic Userscore Mixed or Average - 7.4
+                        </p>
+                    </div>
+                </div>
+                <div class="face left"><a href="https://store.rockstargames.com/game/buy-red-dead-redemption-2" target="_blank">
+                    <img src="images/red.png" alt="red">
+                </a>
+                <div class="info">
+                        <h1>CyberPunk 2077</h1>
+                        <p class="p1">CyberPunk 2077 is an open world action-adventure game set in the fictional Night City in the year 2077</p>
+                        <p class="p2">
+
+                            MetaCritic Metascore Generally Favorable - 86
+                            MetaCritic Userscore Mixed or Average - 7.4
+                        </p>
+                    </div>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="infocontainer">
+        <h1>Top AAA Single Player Steam Games</h1>
+        <p>These games are included in the most popular Triple A games on steam</p>
+    </div>
+</body>
+
+<script>
+    function showSidebar(){
+        const sidebar = document.querySelector('.sidebar')
+        sidebar.style.display = 'flex'
+    }
+
+    function hideSidebar(){
+        const sidebar = document.querySelector('.sidebar')
+        sidebar.style.display = 'none'
+    }
+</script>
+</html>

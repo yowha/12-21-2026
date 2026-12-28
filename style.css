@@ -1,0 +1,421 @@
+:root{
+    --space-indigo: #22223bff;
+    --dusty-grape: #4a4e69ff;
+    --lilac-ash: #9a8c98ff;
+    --almond-silk: #c9ada7ff;
+    --parchment: #f2e9e4ff;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(
+    var(--lilac-ash) 0%,
+    var(--dusty-grape) 60%, 
+    var(--space-indigo) 100%
+    );
+    min-height: 100vh;
+    font-family: "Roboto Mono", monospace;
+}
+
+.navigation{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    background: radial-gradient(var(--lilac-ash) 100%, var(--almond-silk) 100%, var(--parchment )100%);
+    border: 2px solid var(--parchment) transparent;
+    box-shadow: 0px 2px var(--space-indigo)
+}
+
+.navigation h2{
+    color: var(--dusty-grape);
+    font-family: "Roboto Mono", monospace;
+    
+}
+
+.navigation ul a {
+  position: relative;
+  text-decoration: none;
+  color: var(--almond-silk);
+  font-size: 24px;
+  padding-bottom: 4px; /* Adjusts spacing between text and line */
+}
+
+/* Create the hidden underline */
+.navigation ul a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px; /* Line thickness */
+  background-color: var(--almond-silk);
+  
+  /* Animation setup */
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease-out;
+}
+
+/* Expand the line to the left on hover */
+.navigation ul a:hover::after {
+  transform: scaleX(1);
+}
+
+.navigation li {
+  list-style: none;
+}
+.navigation button{
+    border-radius: 10px;
+    border: 3px solid var(--space-indigo);
+    scale: 1.2;
+    background-color: var(--space-indigo);
+    color: var(--almond-silk);
+    transition: transform 0.2s ease;
+}
+
+.navigation button:hover{
+    scale: 1.4;
+    background-color: var(--almond-silk);
+    color: var(--space-indigo);
+    border: 3px solid var(--almond-silk);
+    transition: background-color 0.3s, color 0.3s, scale 0.3s;
+}
+
+.sidebar{
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 250px;
+  z-index: 999;
+  background-color: var(--lilac-ash);
+  backdrop-filter: blur(10px);
+  box-shadow: -10px 0px 10px rgba(0, 0, 0, 0.1);
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.sidebar h2{
+    color: var(--dusty-grape);
+    font-family: "Roboto Mono", monospace;
+    position: relative;
+    left: 10px;
+}
+
+.sidebar ul a {
+  position: relative;
+  right: 30px;
+  text-decoration: none;
+  color: var(--almond-silk);
+  font-size: 24px;
+  padding-bottom: 4px; /* Adjusts spacing between text and line */
+}
+
+/* Create the hidden underline */
+.sidebar ul a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px; /* Line thickness */
+  background-color: var(--almond-silk);
+  
+  /* Animation setup */
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease-out;
+}
+
+/* Expand the line to the left on hover */
+.sidebar ul a:hover::after {
+  transform: scaleX(1);
+}
+
+.sidebar button{
+    position: relative;
+    border-radius: 10px;
+    top: 20px;
+    left: 15px;
+    border: 3px solid var(--space-indigo);
+    scale: 1.2;
+    background-color: var(--space-indigo);
+    color: var(--almond-silk);
+    transition: transform 0.2s ease;
+}
+
+.sidebar button:hover{
+    scale: 1.4;
+    background-color: var(--almond-silk);
+    color: var(--space-indigo);
+    border: 3px solid var(--almond-silk);
+    transition: background-color 0.3s, color 0.3s, scale 0.3s;
+}
+
+.sidebar li{
+  position: relative;
+  top: -327px;
+  left: 200px;
+  list-style: none;
+}
+
+@media(max-width: 800px){
+  .hideOnMobile{
+    display: none;
+  }
+}
+.container {
+  width: 400px;
+  height: 400px;
+  margin: 100px auto;
+  perspective: 1200px; /* Doubled to preserve the exact 3D depth look */
+  position: relative;
+  transform: translate(-400px, 80px); /* Combined translate and removed scale: 2 */
+}
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spin 24s infinite linear;
+}
+
+.face {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border: 4px solid var(--dusty-grape); /* Doubled from 2px */
+  font-weight: bold;
+  color: white;
+  background-color: var(--dusty-grape);
+  box-shadow: 0px 0px 5px 5px var(--almond-silk);
+  overflow: hidden;
+}
+/*Cyberpunk 2077 Card*/
+.face.front{
+    transition: width 0.5s ease, translate 0.5s ease;
+}
+.face.front .info{
+  position: absolute;
+  height: 405px;
+  width: 400px;
+  transform: translateY(-407px);
+  translate: 403px;
+  background-color: #050a0e;
+  background-image: radial-gradient(
+    ellipse at 33% 10%,
+    #461616 0%,
+    transparent 75%
+  );
+}
+.face.front .info h1{
+  text-align: center;
+  transform: translateY(-10px);
+  color: #fcee09; /* Cyberpunk yellow text */
+}
+.face.front .info .p1{
+  border: 4px solid var(--almond-silk);
+  border-radius: 10px;
+  max-width: 300px;
+  transform: translateY(-20px);
+  text-align: center;
+  translate: 47px;
+  color:  #c0b93eec;
+}
+.face.front .info .p2{
+  width:305px;
+  border: 3px solid var(--almond-silk);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 20px;
+  translate: 42px;
+  color: var(--parchment);
+}
+.face.front:hover{
+  width: 800px;
+  translate: -175px;
+}
+
+/*Phantom Blade 0 Card*/
+.face.right{
+    transition: width 0.5s ease, translate 0.5s ease;
+}
+.face.right .info{
+  position: absolute;
+  height: 405px;
+  width: 400px;
+  transform: translateY(-407px);
+  translate: 403px;
+  background-color: var(--dusty-grape);
+}
+.face.right .info h1{
+  text-align: center;
+  transform: translateY(-10px);
+  color: #fcee09; /* Cyberpunk yellow text */
+}
+.face.right .info .p1{
+  border: 4px solid var(--almond-silk);
+  border-radius: 10px;
+  max-width: 300px;
+  transform: translateY(-20px);
+  text-align: center;
+  translate: 47px;
+  color:  #c0b93eec;
+}
+.face.right .info .p2{
+  width:305px;
+  border: 3px solid var(--almond-silk);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 20px;
+  translate: 42px;
+  color: var(--parchment);
+}
+.face.right:hover{
+  width: 800px;
+  translate: -175px;
+}
+
+/*Elden Ring*/
+.face.back{
+    transition: width 0.5s ease, translate 0.5s ease;
+}
+.face.back .info{
+  position: absolute;
+  height: 405px;
+  width: 400px;
+  transform: translateY(-407px);
+  translate: 403px;
+  background-color: rgb(20, 7, 7);
+}
+.face.back .info h1{
+  text-align: center;
+  transform: translateY(-10px);
+  color: #fcee09; /* Cyberpunk yellow text */
+}
+.face.back .info .p1{
+  border: 4px solid var(--almond-silk);
+  border-radius: 10px;
+  max-width: 300px;
+  transform: translateY(-20px);
+  text-align: center;
+  translate: 47px;
+  color:  #c0b93eec;
+}
+.face.back .info .p2{
+  width:305px;
+  border: 3px solid var(--almond-silk);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 20px;
+  translate: 42px;
+  color: var(--parchment);
+}
+.face.back:hover{
+  width: 800px;
+  translate: -175px;
+}
+
+/*Red Dead Redemption 2*/
+.face.left{
+    transition: width 0.5s ease, translate 0.5s ease;
+}
+.face.left .info{
+  position: absolute;
+  height: 405px;
+  width: 400px;
+  transform: translateY(-407px);
+  translate: 403px;
+  background-color: #050a0e;
+  background-image: radial-gradient(
+    ellipse at 33% 10%,
+    #a51010 0%,
+    transparent 75%
+  );
+}
+.face.left .info h1{
+  text-align: center;
+  transform: translateY(-10px);
+  color: #fcee09; /* Cyberpunk yellow text */
+}
+.face.left .info .p1{
+  border: 4px solid var(--almond-silk);
+  border-radius: 10px;
+  max-width: 300px;
+  transform: translateY(-20px);
+  text-align: center;
+  translate: 47px;
+  color:  #c0b93eec;
+}
+.face.left .info .p2{
+  width:305px;
+  border: 3px solid var(--almond-silk);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 20px;
+  translate: 42px;
+  color: var(--parchment);
+}
+.face.left:hover{
+  width: 800px;
+  translate: -175px;
+}
+.front { transform: rotateY(0deg) translateZ(300px); }
+.back  { transform: rotateY(180deg) translateZ(300px); }
+.left  { transform: rotateY(-90deg) translateZ(400px); }
+.right { transform: rotateY(90deg) translateZ(400px); }
+
+.face img {
+  width: 400px;
+  height: 400px;
+  object-fit: cover;
+}
+
+@keyframes spin {
+  from { transform: rotateX(0deg) rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+.infocontainer{
+    display: flex;
+    position: absolute;
+    border: 5px solid var(--lilac-ash) transparent;
+    border-radius: 10px;
+    box-shadow: 5px 5px 5px 5px var(--space-indigo);
+    width: 600px;
+    height: 300px;
+    background-color: var(--lilac-ash);
+    transform: translateY(-350px);
+    translate: 1250px;
+
+}
+
+.infocontainer h1{
+    position: absolute;
+    translate: 40px;
+    border: 5px solid var(--space-indigo);
+    border-radius: 10px;
+    background-color: var(--lilac-ash);
+    color: var(--almond-silk);
+    text-align: center;
+    overflow: hidden;
+    width: 500px;
+    height: 100px;
+    box-shadow: 5px 5px var(--space-indigo);
+}
+
+.infocontainer p{
+    position: absolute;
+    transform: translateY(150px);
+    translate: 42.5px;
+    width: 500px;
+    height: 80px;
+    border: 5px solid var(--space-indigo);
+    border-radius: 10px;
+    box-shadow: 5px 5px var(--space-indigo);
+    background-color: var(--parchment);
+}
